@@ -1,0 +1,140 @@
+/* Page centered with flex */
+:root {
+  --bg: #f5f7fb;
+  --card-bg: #ffffff;
+  --text: #2c3e50;
+  --muted: #667085;
+  --border: #e6e8f0;
+  --header-bg: #f8fafc;
+  --hover: #eef7ff;
+
+  --cal-fg: #c0392b;
+  --cal-bg: #fdecea;
+
+  --tt-fg: #1e824c;
+  --tt-bg: #eafaf1;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Center everything */
+.page {
+  min-height: 100%;
+  display: flex;
+  align-items: center;       /* vertical center */
+  justify-content: center;   /* horizontal center */
+  padding: 32px;
+}
+
+/* Card container */
+.card {
+  width: min(980px, 100%);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.08);
+  padding: 24px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--header-bg);
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+}
+
+.icon { font-size: 26px; }
+
+h1 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* Table wrapper for small screens */
+.table-wrap {
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.table thead th {
+  position: sticky;   /* stays visible while scrolling */
+  top: 0;
+  background: #fafbff;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tbody tr:nth-child(even) { background: #fcfdff; }
+
+.table tbody tr:hover { background: var(--hover); transition: background 0.2s ease; }
+
+.title-cell { font-weight: 600; color: #1f2937; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.badge.cal { color: var(--cal-fg); background: var(--cal-bg); }
+
+.badge.tt { color: var(--tt-fg); background: var(--tt-bg); }
+
+/* Footer */
+.footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--muted);
+  font-size: 14px;
+  padding-top: 14px;
+}
+
+.footer .dot { opacity: 0.6; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .card { padding: 16px; }
+  .header { padding: 10px 12px; }
+  h1 { font-size: 1.1rem; }
+  .table thead th, .table tbody td { padding: 12px; }
+}
